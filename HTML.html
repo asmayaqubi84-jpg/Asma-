@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Au Bon Jeu</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(120, 80, 80, 0.5), rgba(120, 80, 80, 0.5)), 
+                        url('Lux.avif') center/cover fixed;
+            min-height: 100vh;
+            color: white;
+        }
+
+        header {
+            background-color: rgb(139, 78, 78);
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+        }
+
+        .site-title {
+            font-size: 30px;
+            font-weight: bold;
+            color: black;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .accueil-content {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero-title {
+            font-size: 50px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px black;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 4px black;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background-color: rgb(232, 147, 162);
+            color: black;
+            padding: 15px 45px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .services-section {
+            margin-top: 80px;
+        }
+
+        .services-title {
+            font-size: 30px;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .service-card {
+            background: rgba(139, 78, 78, 0.85);
+            padding: 40px;
+            border-radius: 15px;
+            width: 400px;
+        }
+
+        .service-icon {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .service-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .service-desc {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .btn-secondary {
+            background-color: rgb(232, 147, 162);
+            color: black;
+            padding: 10px 25px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .nos-jeux-content {
+            padding: 40px 60px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 45px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 6px black;
+        }
+
+        .search-bar {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .search-input {
+            padding: 10px 20px;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            width: 250px;
+        }
+
+        .btn-search {
+            background-color: #f0f0f0;
+            color: #333;
+            padding: 10px 25px;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .game-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .game-image {
+            width: 100%;
+            height: 180px;
+            position: relative;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .badge-disponible {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .badge-emprunte {
+            background: #f44336;
+            color: white;
+        }
+
+        .game-info {
+            padding: 15px;
+            color: #333;
+        }
+
+        .game-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .game-details {
+            font-size: 13px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .btn-reserve {
+            background-color: rgb(232, 147, 162);
+            color: black;
+            padding: 10px;
+            width: 100%;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .btn-reserve:disabled {
+            background-color: #999;
+            cursor: not-allowed;
+        }
+
+        .contact-content {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 6px black;
+        }
+
+        .contact-subtitle {
+            font-size: 26px;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 4px black;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .contact-item {
+            font-size: 22px;
+            text-shadow: 1px 1px 3px black;
+        }
+
+        .btn-modifier {
+            background-color: rgba(139, 78, 78, 0.9);
+            color: white; 
+            padding: 12px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border: 2px solid white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .adhesion-content {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .adhesion-title {
+            font-size: 45px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 6px black;
+        }
+
+        .adhesion-subtitle {
+            font-size: 20px;
+            margin-bottom: 50px;
+            text-shadow: 1px 1px 4px black;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .adhesion-cards {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            margin-top: 70px;
+        }
+
+        .adhesion-card {
+            background: rgb(232, 147, 162);
+            padding: 35px;
+            border-radius: 15px;
+            width: 380px;
+        }
+
+        .adhesion-card-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .modal-title {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: black;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #333;
+            text-align: left;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .btn-submit {
+            flex: 1;
+            background-color: rgb(232, 147, 162);
+            color: black;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background-color: #999;
+            color: white;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        </style>
+</head>
+<body>
+    <header>
+        <div class="logo-section">
+            <div class="logo-img">
+                <img src="IMG_7189-removebg-preview.PNG" alt="logo" style="width: 100%; height: 100%; object-fit: contain;">
+            </div>
+            <div class="site-title">Au Bon Jeu</div>
+        </div>
+        <nav>
+            <a onclick="showPage('accueil')">Accueil</a>
+            <a onclick="showPage('nos-jeux')">Nos jeux</a>
+            <a onclick="openModal('connexion')">connexion</a>
+            <a onclick="showPage('contact')">contact</a>
+        </nav>
+    </header>
+
+    <div id="accueil" class="page active">
+        <div class="accueil-content">
+            <h1 class="hero-title">Bienvenue Au Bon Jeu</h1>
+            <p class="hero-subtitle">Votre espace de jeux convivial et chaleureux . Découvrez notre collection de jeux de société, réservez vos favoris et rejoignez notre communauté de passionnés!</p>
+            <button class="btn-primary" onclick="showPage('nos-jeux')">Découvrir nos jeux</button>
+
+            <div class="services-section">
+                <h2 class="services-title">Explorez nos services:</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">📦</div>
+                        <h3 class="service-title">Nos jeux</h3>
+                        <p class="service-desc">Explorer notre catalogue et réserver vos jeux favoris</p>
+                        <button class="btn-secondary" onclick="showPage('nos-jeux')">en savoir plus</button>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">👥</div>
+                        <h3 class="service-title">Adhésion</h3>
+                        <p class="service-desc">Devenez membre de notre association</p>
+                        <button class="btn-secondary" onclick="showPage('adhesion')">en savoir plus</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="nos-jeux" class="page">
+        <div class="nos-jeux-content">
+            <h1 class="page-title">Nos Jeux</h1>
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="search un jeu..." id="searchInput">
+                <button class="btn-search" onclick="searchGames()">🔍</button>
+                <button class="btn-search" onclick="openModal('delete-game')">❌ supprimer un jeu</button>
+                <button class="btn-search" onclick="openModal('add-game')">➕ ajouter un jeu</button>
+            </div>
+
+            <div class="games-grid">
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #8B4513, #D2691E);">
+                        <span class="badge badge-disponible">Disponible</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">7 Wonders</h3>
+                        <div class="game-details">
+                            ⭐ 4,5 • 2 avis<br>
+                            👥 3-4 joueurs<br>
+                            ⏱️ 60-90 min<br>
+                            🎯 Stratégie
+                        </div>
+                        <button class="btn-reserve">Réserver</button>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #FF6B35, #FFA500);">
+                        <span class="badge badge-disponible">Disponible</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Dixit</h3>
+                        <div class="game-details">
+                            ⭐ 4,5 • 2 avis<br>
+                            👥 3-4 joueurs<br>
+                            ⏱️ 60-90 min<br>
+                               🎯 Stratégie
+                        </div>
+                        <button class="btn-reserve">Réserver</button>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #4A90E2, #87CEEB);">
+                        <span class="badge badge-disponible">Disponible</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Pandemic</h3>
+                        <div class="game-details">
+                            ⭐ 2,4 • 1 avis<br>
+                            👥 3 joueurs<br>
+                            ⏱️ 20-50 min<br>
+                            🎯 Stratégie
+                        </div>
+                        <button class="btn-reserve">Réserver</button>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #E74C3C, #FF6B6B);">
+                        <span class="badge badge-disponible">Disponible</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Codenames</h3>
+                        <div class="game-details">
+                            ⭐ 0 • 0 avis<br>
+                            👥 3-4 joueurs<br>
+                            ⏱️ 60-90 min<br>
+                            🎯 Stratégie
+                        </div>
+                        <button class="btn-reserve">Réserver</button>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #FF6B35, #FFA500);">
+                        <span class="badge badge-emprunte">Emprunté</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Splendor</h3>
+                        <div class="game-details">
+                            ⭐ 3,5 • 6 avis<br>
+                            👥 3-4 joueurs<br>
+                            ⏱️ 60-90 min<br>
+                            🎯 Stratégie
+                        </div>
+                        <button class="btn-reserve" disabled>Non disponible</button>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #E74C3C, #FF4757);">
+                        <span class="badge badge-disponible">Disponible</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Catan</h3>
+                        <div class="game-details">
+                            ⭐ 4,5 • 2 avis<br>
+                            👥 3-4 joueurs<br>
+                            ⏱️ 60-90 min<br>
+                            🎯 Stratégie
+                        </div>
+                         <button class="btn-reserve">Réserver</button>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #8B4513, #D2691E);">
+                        <span class="badge badge-emprunte">Emprunté</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Azul</h3>
+                        <div class="game-details">
+                            ⭐ 5 • 10 avis<br>
+                            👥 2 joueurs<br>
+                            ⏱️ 30-60 min<br>
+                            🎯 Familial
+                        </div>
+                        <button class="btn-reserve" disabled>Non disponible</button>
+                    </div>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-image" style="background: linear-gradient(135deg, #4A90E2, #87CEEB);">
+                        <span class="badge badge-disponible">Disponible</span>
+                    </div>
+                    <div class="game-info">
+                        <h3 class="game-title">Ticket to Ride</h3>
+                        <div class="game-details">
+                            ⭐ 4,5 • 2 avis<br>
+                            👥 3-4 joueurs<br>
+                            ⏱️ 60-90 min<br>
+                            🎯 Stratégie
+                        </div>
+                        <button class="btn-reserve">Réserver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <div class="contact-content">
+            <h1 class="contact-title">📞 Contactez-nous</h1>
+            <h2 class="contact-subtitle">Nous trouver Au bon jeu</h2>
+            <div class="contact-info">
+                <div class="contact-item">📍 14 avenue Alain Savary</div>
+                <div class="contact-item">✉️ aubonjeu@gmail.com</div>
+                <div class="contact-item">📞 <u>05 56 12 34 5</u></div>
+            </div>
+            <button class="btn-modifier" onclick="openModal('edit-contact')">Modifier ✏️</button>
+        </div>
+    </div>
+
+    <div id="adhesion" class="page">
+        <div class="adhesion-content">
+            <h1 class="adhesion-title">Adhésion à l'Association</h1>
+            <p class="adhesion-subtitle">Devenez membre de notre association et profitez d'avantages exclusifs tout en soutenant la communauté ludique locale !</p>
+            <button class="btn-primary" onclick="openModal('join')">Nous rejoindre</button>
+            <div class="adhesion-cards">
+                <div class="adhesion-card">
+                    <h3 class="adhesion-card-title">Gestion des adhérants</h3>
+                    <button class="btn-secondary" onclick="openModal('manage')">Gérer</button>
+                </div>
+                <div class="adhesion-card">
+                    <h3 class="adhesion-card-title">Statistique des membres</h3>
+                    <button class="btn-secondary" onclick="openModal('stats')">Voir les stats</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="connexionModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Connexion</h2>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mot de passe</label>
+                <input type="password" class="form-input">
+            </div>
+            <div class="form-buttons">
+                <button class="btn-submit" onclick="closeModal('connexionModal')">Se connecter</button>
+                <button class="btn-cancel" onclick="closeModal('connexionModal')">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+ <div id="addGameModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Ajouter un jeu</h2>
+            <form onsubmit="handleAddGame(event)">
+                <div class="form-group">
+                    <label class="form-label">Nom du jeu *</label>
+                    <input type="text" class="form-input" id="newGameName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nombre de joueurs *</label>
+                    <input type="text" class="form-input" id="newGamePlayers" placeholder="ex: 2-4 joueurs" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Durée *</label>
+                    <input type="text" class="form-input" id="newGameDuration" placeholder="ex: 30-60 min" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Catégorie *</label>
+                    <select class="form-select" id="newGameCategory" required>
+                        <option value="">Sélectionner...</option>
+                        <option value="Stratégie">Stratégie</option>
+                        <option value="Familial">Familial</option>
+                        <option value="Ambiance">Ambiance</option>
+                        <option value="Coopératif">Coopératif</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Note (sur 5)</label>
+                    <input type="number" class="form-input" id="newGameRating" min="0" max="5" step="0.1" placeholder="0">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit">Ajouter</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal('addGameModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Supprimer un jeu -->
+    <div id="deleteGameModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Supprimer un jeu</h2>
+            <div class="form-group">
+                <label class="form-label">Liste des jeux disponibles:</label>
+                <div id="gameListForDelete" style="max-height: 400px; overflow-y: auto;">
+                    <!-- Liste générée dynamiquement -->
+                </div>
+            </div>
+            <button class="btn-cancel" onclick="closeModal('deleteGameModal')" style="width: 100%; margin-top: 15px;">Fermer</button>
+        </div>
+    </div>
+
+    <!-- Modal Modifier Contact -->
+    <div id="editContactModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Modifier les informations de contact</h2>
+            <form onsubmit="handleEditContact(event)">
+                <div class="form-group">
+                    <label class="form-label">Adresse *</label>
+                    <input type="text" class="form-input" id="editAddress" value="14 avenue Alain Savary" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email *</label>
+                    <input type="email" class="form-input" id="editEmail" value="aubonjeu@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Téléphone *</label>
+                    <input type="tel" class="form-input" id="editPhone" value="05 56 12 34 5" required>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn-submit">Enregistrer</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal('editContactModal')">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="editContactModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Modifier les informations</h2>
+            <div class="form-group">
+                <label class="form-label">Adresse</label>
+                <input type="text" class="form-input" value="14 avenue Alain Savary">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-input" value="aubonjeu@gmail.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Téléphone</label>
+                <input type="tel" class="form-input" value="05 56 12 34 5">
+            </div>
+            <div class="form-buttons">
+                <button class="btn-submit" onclick="closeModal('editContactModal')">Enregistrer</button>
+                <button class="btn-cancel" onclick="closeModal('editContactModal')">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Rejoindre l'association</h2>
+            <div class="form-group">
+                <label class="form-label">Nom complet</label>
+                <input type="text" class="form-input">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Téléphone</label>
+                <input type="tel" class="form-input">
+            </div>
+            <div class="form-buttons">
+                <button class="btn-submit" onclick="closeModal('joinModal')">S'inscrire</button>
+                <button class="btn-cancel" onclick="closeModal('joinModal')">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="manageModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Gestion des adhérants</h2>
+            <div class="form-group">
+                <input type="text" class="form-input" placeholder="Rechercher un membre...">
+            </div>
+            <div style="color: black; padding: 20px 0;">
+                <p><strong>Jean Dupont</strong> - jean@email.com</p>
+                <p><strong>Marie Martin</strong> - marie@email.com</p>
+            </div>
+            <button class="btn-cancel" onclick="closeModal('manageModal')">Fermer</button>
+        </div>
+    </div>
+
+    <div id="statsModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Statistiques des membres</h2>
+            <div style="color: black; text-align: left; padding: 20px;">
+                <p><strong>Total membres:</strong> 47</p>
+                <p><strong>Adhésions annuelles:</strong> 25</p>
+                <p><strong>Adhésions mensuelles:</strong> 15</p>
+                <p><strong>Nouveaux ce mois:</strong> 5</p>
+            </div>
+            <button class="btn-cancel" onclick="closeModal('statsModal')">Fermer</button>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            var pages = document.querySelectorAll('.page');
+            for (var i = 0; i < pages.length; i++) {
+                pages[i].classList.remove('active');
+            }
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId + 'Modal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function searchGames() {
+            var input = document.getElementById('searchInput').value.toLowerCase();
+            var cards = document.querySelectorAll('.game-card');
+            for (var i = 0; i < cards.length; i++) {
+                var title = cards[i].querySelector('.game-title').textContent.toLowerCase();
+                if (title.indexOf(input) > -1) {
+                    cards[i].style.display = '';
+                } else {
+                    cards[i].style.display = 'none';
+                }
+            }
+        }
+
+        var modals = document.querySelectorAll('.modal');
+        for (var i = 0; i < modals.length; i++) {
+            modals[i].onclick = function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                }
+            };
+        }
+    </script>
+   
+    <!-- Modal Rejoindre -->
+    <div id="joinModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Rejoindre l'association</h2>
+            <form onsubmit="handleJoin(event)">
+                <div class="form-group">
+</body>
+</html>
